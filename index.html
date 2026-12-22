@@ -3,29 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoffeAndGo — уютная кофейня недалеко от дома">
   <title>Главная — CoffeAndGo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-index">
-  <header class="header" data-component="header"></header>
+  <header class="header">
+  <div class="container">
+    <a class="logo" href="index.html">
+    <img src="img/logo.png" alt="Логотип CoffeAndGo">
+  </a>
+    <nav class="nav">
+      <a href="about.html">О нас</a>
+      <a href="menu.html">Меню</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </div>
+  </header>
+
   <main>
-<section class="intro"><div class="container">
-  <div class="intro__text"><h1>CoffeAndGo</h1><p>уютная кофейня недалеко от дома</p><a class="btn" href="404.html">Смотреть меню</a></div>
-  <img class="intro__img" src="img/intro.png" alt="Чашка кофе и лаванда">
-</div></section>
-<section class="base"><div class="container"><h2>Наша основа</h2><ul class="base__list">
-  <li><img src="img/machine.svg" alt=""><p>наша цель- чтобы вы захотели вернуться</p></li>
-  <li><img src="img/beans.svg" alt=""><p>Каждое зерно отобрано вручную</p></li>
-  <li><img src="img/shop.svg" alt=""><p>Кофе как дома, только с красивым видом</p></li>
-</ul></div></section>
-<section class="hits"><div class="container"><h2>Хиты этого лета!</h2><div class="swiper slider slider--hits"><div class="swiper-wrapper" data-cards="hits"></div><div class="swiper-pagination"></div></div></div></section>
+    <section class="intro">
+      <div class="container">
+        <div class="intro__text">
+          <h1>CoffeAndGo</h1>
+          <p>уютная кофейня недалеко от дома</p>
+          <a class="btn" href="404.html">Смотреть меню</a>
+        </div>
+        <img class="intro__img" src="img/intro.png" alt="Чашка кофе и лаванда">
+      </div>
+    </section>
+    
+    <section class="base">
+      <div class="container">
+        <h2>Наша основа</h2>
+        <ul class="base__list">
+          <li>
+            <img src="img/machine.svg" alt="Кофемашина">
+            <p>наша цель- чтобы вы захотели вернуться</p>
+          </li>
+          <li>
+            <img src="img/beans.svg" alt="Кофейные зёрна">
+            <p>Каждое зерно отобрано вручную</p>
+          </li>
+          <li>
+            <img src="img/shop.svg" alt="Здание кофейни">
+            <p>Кофе как дома, только с красивым видом</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    
+    <section class="hits">
+      <div class="container">
+        <h2>Хиты этого лета!</h2>
+        <div class="swiper slider" data-gap="45" aria-label="Хиты этого лета">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <article class="card">
+                <img src="img/bumble.png" alt="Айс-бамбл">
+                <h3>Айс-бамбл</h3>
+                <p>10Б</p>
+                <button type="button">Заказать</button>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="card">
+                <img src="img/latte.png" alt="Айс-латте">
+                <h3>Айс-латте</h3>
+                <p>11Б</p>
+                <button type="button">Заказать</button>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="card">
+                <img src="img/matcha.png" alt="Айс-матча">
+                <h3>Айс-матча</h3>
+                <p>13.50Б</p>
+                <button type="button">Заказать</button>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="card">
+                <img src="img/lemonade.png" alt="Персиковый лимонад">
+                <h3>Персиковый лимонад</h3>
+                <p>11.50Б</p>
+                <button type="button">Заказать</button>
+              </article>
+            </li>
+          </ul>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer" data-component="footer"></footer>
+
+  <footer class="footer">
+  <div class="container">
+    <a class="logo" href="index.html">
+    <img src="img/logo.png" alt="Логотип CoffeAndGo">
+  </a>
+    <div class="social">
+      <a class="social__instagram" href="#"><img src="img/instagram.svg" alt="Instagram"></a>
+      <a class="social__twitter" href="#"><img src="img/twitter.svg" alt="Twitter"></a>
+      <a class="social__telegram" href="#"><img src="img/telegram.svg" alt="Telegram"></a>
+    </div>
+    <address>г.Минск, Проспект Дзержинского 11</address>
+  </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-  <script src="js/components.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -3,25 +3,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoffeAndGo — уютная кофейня недалеко от дома">
   <title>Меню — CoffeAndGo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-menu">
-  <header class="header" data-component="header"></header>
+  <header class="header">
+  <div class="container">
+    <a class="logo" href="index.html">
+    <img src="img/logo.png" alt="Логотип CoffeAndGo">
+  </a>
+    <nav class="nav">
+      <a href="about.html">О нас</a>
+      <a href="menu.html">Меню</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </div>
+  </header>
+
   <main>
-<section class="banner banner--menu"><div class="container"><div class="box"><h1>НОВОЕ СЕЗОННОЕ<br>МЕНЮ «СОЧНОЕ ЛЕТО»</h1><a class="btn" href="404.html">Узнать подробнее</a></div></div></section>
-<section class="bakery"><div class="container"><h2>Свежая выпечка</h2><div class="swiper slider slider--bakery"><div class="swiper-wrapper" data-cards="bakery"></div><div class="swiper-pagination"></div></div></div></section>
-<section class="new" id="new"><div class="container"><h2>Новинка!</h2><div class="swiper slider slider--drinks"><div class="swiper-wrapper" data-cards="drinks"></div><div class="swiper-pagination"></div></div></div></section>
-<section class="delivery"><div class="container"><div class="delivery__box">
-  <h2>Кофе с собой-не проблема!</h2><p>Оформляй скорее доставку</p><a class="btn" href="contacts.html">Оформить доставку</a><img src="img/cup.png" alt="Стакан кофе">
-</div></div></section>
+    <section class="banner banner--menu">
+      <div class="container">
+        <div class="box">
+          <h1>НОВОЕ СЕЗОННОЕ<br>МЕНЮ «СОЧНОЕ ЛЕТО»</h1>
+          <a class="btn" href="#new">Узнать подробнее</a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="bakery">
+      <div class="container">
+        <h2>Свежая выпечка</h2>
+        <div class="swiper slider" data-gap="35.6" aria-label="Свежая выпечка">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <article class="pastry">
+                <img src="img/croissant.png" alt="Круассан с малиновой начинкой (100 гр)">
+                <span class="pastry__price">9.9Б</span>
+                <h3 class="pastry__name">Круассан с малиновой начинкой (100 гр)</h3>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="pastry">
+                <img src="img/ring.png" alt="Творожное кольцо с ягодами (75гр)">
+                <span class="pastry__price">11Б</span>
+                <h3 class="pastry__name">Творожное кольцо с ягодами (75гр)</h3>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="pastry">
+                <img src="img/puff.png" alt="Слойка с яблоком (55гр)">
+                <span class="pastry__price">11Б</span>
+                <h3 class="pastry__name">Слойка с яблоком (55гр)</h3>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="pastry">
+                <img src="img/bun.png" alt="Сладкая медовая булочка (50гр)">
+                <span class="pastry__price">7Б</span>
+                <h3 class="pastry__name">Сладкая медовая булочка (50гр)</h3>
+              </article>
+            </li>
+          </ul>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="new" id="new">
+      <div class="container">
+        <h2>Новинка!</h2>
+        <div class="swiper slider" data-gap="40.3" aria-label="Новинки">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <article class="fresh">
+                <img src="img/drink-1.png" alt="Летний напиток с клубникой и бананом">
+                <button type="button">заказать</button>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="fresh">
+                <img src="img/drink-2.png" alt="Летний напиток с ягодами">
+                <button type="button">заказать</button>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="fresh">
+                <img src="img/drink-3.png" alt="Летний цитрусовый напиток">
+                <button type="button">заказать</button>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="fresh">
+                <img src="img/drink-4.png" alt="Летний фруктовый напиток">
+                <button type="button">заказать</button>
+              </article>
+            </li>
+          </ul>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="delivery">
+      <div class="container">
+        <div class="delivery__box">
+          <h2>Кофе с собой-не проблема!</h2>
+          <p>Оформляй скорее доставку</p>
+          <a class="btn" href="contacts.html">Оформить доставку</a>
+          <img src="img/cup.png" alt="Стакан кофе">
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer" data-component="footer"></footer>
+
+  <footer class="footer">
+  <div class="container">
+    <a class="logo" href="index.html">
+    <img src="img/logo.png" alt="Логотип CoffeAndGo">
+  </a>
+    <div class="social">
+      <a class="social__instagram" href="#"><img src="img/instagram.svg" alt="Instagram"></a>
+      <a class="social__twitter" href="#"><img src="img/twitter.svg" alt="Twitter"></a>
+      <a class="social__telegram" href="#"><img src="img/telegram.svg" alt="Telegram"></a>
+    </div>
+    <address>г.Минск,&nbsp; Проспект Дзержинского 11</address>
+  </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-  <script src="js/components.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
