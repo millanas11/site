@@ -1,0 +1,14 @@
+$text: #402814; $text2: #5a4737; $sand: #c4a98a; $cream: #efe5d9; $lilac: #d1c3e0; $brown: #88685b;
+$shadow: 0 4px 5px rgba(0,0,0,.25);
+@mixin tablet { @media (max-width: 1199px) { @content; } }
+@mixin phone { @media (max-width: 767px) { @content; } }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Instrument Sans', 'Noto Sans', sans-serif; color: $text; background: #fff; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { border: 0; cursor: pointer; }
+.container { position: relative; width: 1148px; height: 100%; margin: 0 auto; @include tablet { width: 100%; padding: 0 20px; } }
+section { position: relative; overflow: hidden; }
+.btn { display: flex; align-items: center; justify-content: center; background: $lilac; box-shadow: $shadow; border-radius: 10px; font-weight: 600; transition: transform .2s; &:hover { transform: translateY(-2px); } }
