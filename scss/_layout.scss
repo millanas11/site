@@ -1,0 +1,29 @@
+@use 'base' as *;
+.header { height: 90px; background: $sand;
+  .logo { position: absolute; left: 5px; top: 25px; }
+  .nav { position: absolute; left: 744px; top: 26px; display: flex; gap: 55px; font-size: 26px; line-height: 44px; color: #000; white-space: nowrap;
+    a:hover, a[aria-current] { color: $text; } a:hover { text-decoration: underline; } }
+}
+.logo { width: 220px; height: 45px; img { width: 100%; height: 100%; object-fit: cover; } }
+.footer { height: 200px; background: $sand; padding-top: 18px;
+  .container { height: 163px; }
+  .logo { position: absolute; left: 10px; top: 26px; }
+  .social a { position: absolute; top: 29px; width: 40px; height: 40px; transition: opacity .2s; &:hover { opacity: .7; } img { width: 100%; height: 100%; } }
+  .social__instagram { left: 958px; } .social__twitter { left: 1019px; } .social .social__telegram { left: 1086px; top: 23px; }
+  address { position: absolute; left: 748px; top: 100px; font: 500 22px/44px 'Instrument Sans', 'Noto Sans', sans-serif; white-space: nowrap; }
+}
+.page-menu .footer, .page-contacts .footer { background: $cream; }
+@include tablet {
+  .header { height: auto; min-height: 90px; padding: 14px 0;
+    .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo, .nav { position: static; } .nav { gap: 30px; } }
+  .footer { height: auto; padding: 24px 0;
+    .container { display: flex; flex-direction: column; align-items: center; gap: 12px; height: auto; }
+    .logo, address { position: static; } address { white-space: normal; text-align: center; font-size: 18px; }
+    .social { display: flex; gap: 24px; align-items: center; a { position: static; } } }
+}
+@include phone {
+  .header { min-height: 180px;
+    .container { justify-content: center; gap: 50px; padding: 0 5px; }
+    .logo { flex-shrink: 1; min-width: 0; } .nav { flex-direction: column; align-items: center; gap: 10px; } }
+}

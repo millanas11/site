@@ -1,0 +1,114 @@
+@use 'base' as *;
+// Макеты 440px: 36:662, 36:259, 36:437, 36:302
+@include phone {
+  .footer { height: 200px; padding: 19px 0 18px;
+    .container { height: 163px; justify-content: center; gap: 10px; padding: 0; }
+    address { display: none; }
+    .logo { flex: none; }
+    .social { position: relative; display: block; width: 192px; height: 46px;
+      a { position: absolute; top: 6px; left: 0; } .social__twitter { left: 70px; } .social__telegram { left: 146px; top: 0; } } }
+
+  .banner--about { height: 400px; min-height: 0; padding: 0;
+    &::before { opacity: .85; background-size: 136.47% 100%; background-position: 100% 0; }
+    h1 { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: calc(100% - 20px); font-size: clamp(36px, 10.9vw, 48px); line-height: 44px; } }
+  .stats { height: auto; padding: 17px 0 16px;
+    .container { flex-direction: column; align-items: center; gap: 10px; padding: 0 10px; }
+    img { max-width: 420px; object-fit: contain; }
+    .stats__item { width: 250px; height: 150px; padding: 25px 0 0 36px; }
+    .stats__item + .stats__item { padding: 6px 0 0 5px; align-content: center; } }
+  .rules { height: 313px; padding: 0; display: flex; align-items: center;
+    &::before { background-size: 134.11% 100%; background-position: 23.8% 0; }
+    .container { height: auto; padding: 0 10px; }
+    h2 { font-size: 36px; line-height: 44px; }
+    ol { margin-top: 10px; font-size: clamp(20px, 5.45vw, 24px); li { margin-left: 36px; } } }
+
+  .banner--menu { height: 440px; min-height: 0; padding: 0;
+    &::before { background-size: 178.4% 100%; background-position: 41.6% 0; }
+    .container { padding: 0 10px; }
+    .box { position: relative; top: 67px; height: 307px; max-width: 420px; padding: 0; }
+    h1 { position: absolute; left: 23px; top: 73px; font-size: clamp(25px, 7.27vw, 32px); line-height: 44px; }
+    .btn { position: absolute; left: 23px; top: 185px; width: 207px; height: 68px; margin: 0; padding: 10px; font-size: 20px; } }
+  .bakery { padding: 20px 0; h2 { font-size: clamp(34px, 10vw, 44px); line-height: 44px; } .slider { margin-top: 2px; } }
+  .new { padding: 20px 0; h2 { width: 245px; margin: 0 auto; text-align: left; font-size: 42px; } .slider { margin-top: 2px; } }
+  .delivery { height: 590px; padding: 40px 0 0;
+    .delivery__box { gap: 0; padding: 0;
+      h2 { max-width: 360px; height: 117px; font-size: 40px; line-height: 49px; }
+      p { height: 29px; font-size: clamp(20px, 5.45vw, 24px); }
+      .btn { width: 185px; } img { width: 320px; height: 320px; } } }
+
+  .banner--contacts { height: 370px; min-height: 0; padding: 0;
+    .container { padding: 0 10px; }
+    .box { position: relative; top: 42px; height: 280px; max-width: 420px; padding: 0; }
+    h1 { position: absolute; left: 44px; top: 96px; width: calc(100% - 66px); font-size: clamp(28px, 8.2vw, 36px); line-height: 44px; } }
+  .apply { height: 540px; padding: 43px 10px 0; }
+  .form { position: relative; display: block; width: 100%; max-width: 420px; height: 451px; padding: 0;
+    h2 { padding-top: 6px; }
+    .field { position: absolute; left: 11.4%; width: 73.8%; }
+    input { width: 100%; }
+    .form__btn { position: absolute; left: 16.7%; top: 411px; width: 66.6%; height: 26px; }
+    output { position: absolute; bottom: -30px; } }
+  .earn { min-height: 705px; padding: 20px 0; display: flex; align-items: center;
+    .container { height: auto; gap: 10px; padding: 0 10px; }
+    h2 { max-width: 353px; text-align: left; font-size: clamp(32px, 9vw, 40px); line-height: 44px; }
+    img { max-width: 420px; } }
+  .why { min-height: 1171px; padding: 93px 0 40px;
+    .container { gap: 50px; padding: 0 10px; }
+    h2 { font-size: clamp(34px, 10vw, 44px); line-height: 44px; }
+    ul { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 20px; width: 100%; }
+    li { width: 100%; max-width: 320px; &:first-child { max-width: 420px; }
+      h3 { margin-top: 15px; font-size: 17px; } &:first-child h3 { margin-top: 20px; } } }
+}
+// сброс десктопных координат в адаптиве
+@include tablet {
+  .hits .slider { inset: auto; }
+  .banner .box, .form { left: auto; }
+  .form { top: auto; }
+}
+
+/* hover по макету */
+.btn:hover, .form .form__btn:hover, .banner .btn:hover { background: #efe7fb !important; transform: none !important; }
+.header .nav a { color: #000 !important; text-decoration: none !important; transition: color .2s; }
+.header .nav a:hover { color: #88685b !important; }
+
+/* цвета при наведении по макету */
+.card {
+  transition: transform 0.2s, background-color 0.2s;
+}
+.card:hover {
+  background: #eee9e2;
+}
+.card:hover button {
+  background: #83695d;
+}
+.fresh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.fresh:hover::after {
+  opacity: 0.45;
+}
+.fresh button {
+  z-index: 1;
+  transition: background-color 0.2s, color 0.2s;
+}
+.fresh:hover button {
+  background: #f1f1f1;
+  color: #8f8781;
+}
+
+/* сдвиг карточек при переключении точек на десктопе */
+@media (min-width: 1200px) {
+  .slider .swiper-wrapper {
+    transition: transform 0.6s ease;
+  }
+  /* скрываем карточки за краями ряда, тени и подъём при наведении остаются */
+  .slider {
+    clip-path: inset(-30px -8px);
+  }
+}
