@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css");
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -59,10 +61,14 @@ section {
   box-shadow: 0 4px 5px rgba(0, 0, 0, 0.25);
   border-radius: 10px;
   font-weight: 600;
-  transition: transform 0.2s;
 }
-.btn:hover {
-  transform: translateY(-2px);
+
+.btn, .form__btn {
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover, .form .form__btn:hover, .banner .btn:hover {
+  background: #efe7fb;
 }
 
 .header {
@@ -85,11 +91,12 @@ section {
   color: #000;
   white-space: nowrap;
 }
-.header .nav a:hover, .header .nav a[aria-current] {
-  color: #402814;
+.header .nav a {
+  color: #000;
+  transition: color 0.2s;
 }
 .header .nav a:hover {
-  text-decoration: underline;
+  color: #88685b;
 }
 
 .logo {
@@ -275,7 +282,7 @@ h2 {
 .base__list {
   position: absolute;
   left: 82px;
-  top: 137px;
+  top: 134px;
   display: flex;
   gap: 118px;
 }
@@ -328,9 +335,6 @@ h2 {
   width: 1094px;
   overflow: visible;
 }
-.hits .swiper-wrapper {
-  display: flex;
-}
 
 .card {
   position: relative;
@@ -379,20 +383,16 @@ h2 {
 }
 
 @media (min-width: 1200px) {
-  .hits .swiper-slide:nth-child(1) {
-    width: 240px;
-    margin-right: 48px;
+  .hits .slider {
+    overflow: hidden;
+    width: 1106px;
+    margin: -14px 0 0 -6px;
+    padding: 14px 6px 16px;
   }
-  .hits .swiper-slide:nth-child(2) {
-    width: 240px;
-    margin-right: 40px;
-  }
-  .hits .swiper-slide:nth-child(3) {
-    width: 240px;
-    margin-right: 46px;
+  .hits .swiper-slide:nth-child(2) .card {
+    left: 3px;
   }
   .hits .swiper-slide:nth-child(4) {
-    width: 240px;
     margin-top: -10px;
   }
 }
@@ -457,6 +457,7 @@ h2 {
   }
   .hits .slider {
     position: relative;
+    inset: auto;
     overflow: hidden;
     margin-top: 10px;
   }
@@ -627,10 +628,6 @@ h2 {
 
 .bakery .slider, .new .slider {
   position: absolute;
-  overflow: visible;
-}
-.bakery .swiper-wrapper, .new .swiper-wrapper {
-  display: flex;
 }
 .bakery h2, .new h2 {
   position: absolute;
@@ -741,24 +738,28 @@ h2 {
 }
 
 @media (min-width: 1200px) {
-  .bakery .swiper-slide {
-    width: 255px;
-    margin-right: 37px;
+  .bakery .slider, .new .slider {
+    overflow: hidden;
+    margin: -14px 0 0 -6px;
+    padding: 14px 6px 16px;
+  }
+  .bakery .slider {
+    width: 1139px;
+  }
+  .new .slider {
+    width: 1113px;
   }
   .bakery .swiper-slide:first-child {
-    width: 255px;
-    margin-right: 32px;
     margin-top: 6px;
   }
-  .new .swiper-slide {
-    width: 245px;
-    margin-right: 39px;
+  .bakery .swiper-slide:nth-child(2) .pastry {
+    left: -4px;
   }
-  .new .swiper-slide:nth-child(2) {
-    margin-right: 38px;
+  .new .swiper-slide:nth-child(2) .fresh {
+    left: 4px;
   }
   .new .swiper-slide:nth-child(4) {
-    margin: 11px 0 0;
+    margin-top: 11px;
   }
 }
 .delivery {
@@ -872,13 +873,6 @@ h2 {
   font-size: 15px;
   font-weight: 600;
 }
-.form output {
-  position: absolute;
-  bottom: -30px;
-  width: 100%;
-  text-align: center;
-  font-size: 14px;
-}
 
 .earn {
   height: 620px;
@@ -955,6 +949,7 @@ h2 {
   }
   .banner--about .box, .banner--about h1, .banner--about .btn, .banner--menu .box, .banner--menu h1, .banner--menu .btn, .banner--contacts .box, .banner--contacts h1, .banner--contacts .btn {
     position: static;
+    inset: auto;
     transform: none;
     width: auto;
     height: auto;
@@ -1053,10 +1048,11 @@ h2 {
   }
   .form {
     position: static;
+    inset: auto;
     max-width: 600px;
     height: auto;
     margin: 0 auto;
-    padding: 20px;
+    padding: 20px 20px 34px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -1070,7 +1066,7 @@ h2 {
     width: 100%;
     margin: 0;
   }
-  .form__btn, .form output {
+  .form__btn {
     position: static;
   }
   .form__btn {
@@ -1117,10 +1113,11 @@ h2 {
     max-width: 100%;
   }
 }
-.swiper-slide {
-  width: auto;
+.slider .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
-
 .slider .swiper-pagination {
   position: static;
   display: flex;
@@ -1130,29 +1127,39 @@ h2 {
   padding-bottom: 4px;
 }
 .slider .swiper-pagination .swiper-pagination-bullet {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   margin: 0 6px;
-  background: rgba(64, 64, 64, 0.6);
-  border: 2px solid transparent;
+  background: rgba(128, 128, 128, 0.5);
   opacity: 1;
-  cursor: pointer;
   transition: background-color 0.2s;
 }
 .slider .swiper-pagination .swiper-pagination-bullet-active {
-  background: rgba(110, 77, 64, 0.8);
+  background: #5a4737;
 }
 
-@media (max-width: 1199px) {
-  .slider .swiper-slide {
-    display: flex;
-    justify-content: center;
-  }
+.not-found {
+  padding: 100px 20px;
+  text-align: center;
 }
-.slider .swiper-slide {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+.not-found h1 {
+  margin-bottom: 20px;
+  font-size: 72px;
+}
+.not-found p {
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+.not-found .btn {
+  display: inline-flex;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #c4ab94;
+  color: #fff;
+}
+.not-found .btn:hover {
+  background: #c4ab94;
+  opacity: 0.85;
 }
 
 @media (max-width: 767px) {
@@ -1189,6 +1196,14 @@ h2 {
   .footer .social .social__telegram {
     left: 146px;
     top: 0;
+  }
+  .intro__text {
+    gap: 10px;
+  }
+  .intro .btn {
+    align-self: flex-start;
+    height: 35px;
+    margin: 2px 0;
   }
   .banner--about {
     height: 400px;
@@ -1393,10 +1408,6 @@ h2 {
     width: 66.6%;
     height: 26px;
   }
-  .form output {
-    position: absolute;
-    bottom: -30px;
-  }
   .earn {
     min-height: 705px;
     padding: 20px 0;
@@ -1451,24 +1462,8 @@ h2 {
     margin-top: 20px;
   }
 }
-@media (max-width: 1199px) {
-  .hits .slider {
-    inset: auto;
-  }
-  .banner .box, .form {
-    left: auto;
-  }
-  .form {
-    top: auto;
-  }
-}
 
-/* hover по макету */
-.btn:hover, .form .form__btn:hover, .banner .btn:hover { background: #efe7fb !important; transform: none !important; }
-.header .nav a { color: #000 !important; text-decoration: none !important; transition: color .2s; }
-.header .nav a:hover { color: #88685b !important; }
-
-/* цвета при наведении по макету */
+/* цвета карточек при наведении по макету */
 .card {
   transition: transform 0.2s, background-color 0.2s;
 }
@@ -1498,15 +1493,4 @@ h2 {
 .fresh:hover button {
   background: #f1f1f1;
   color: #8f8781;
-}
-
-/* сдвиг карточек при переключении точек на десктопе */
-@media (min-width: 1200px) {
-  .slider .swiper-wrapper {
-    transition: transform 0.6s ease;
-  }
-  /* скрываем карточки за краями ряда, тени и подъём при наведении остаются */
-  .slider {
-    clip-path: inset(-30px -8px);
-  }
 }
