@@ -2,7 +2,7 @@
 .header { height: 90px; background: $sand;
   .logo { position: absolute; left: 5px; top: 25px; }
   .nav { position: absolute; left: 744px; top: 26px; display: flex; gap: 55px; font-size: 26px; line-height: 44px; color: #000; white-space: nowrap;
-    a:hover, a[aria-current] { color: $text; } a:hover { text-decoration: underline; } }
+    a { color: #000; transition: color .2s; &:hover { color: $brown; } } }
 }
 .logo { width: 220px; height: 45px; img { width: 100%; height: 100%; object-fit: cover; } }
 .footer { height: 200px; background: $sand; padding-top: 18px;

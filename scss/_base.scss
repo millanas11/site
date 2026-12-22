@@ -11,4 +11,6 @@ button, input { font: inherit; }
 button { border: 0; cursor: pointer; }
 .container { position: relative; width: 1148px; height: 100%; margin: 0 auto; @include tablet { width: 100%; padding: 0 20px; } }
 section { position: relative; overflow: hidden; }
-.btn { display: flex; align-items: center; justify-content: center; background: $lilac; box-shadow: $shadow; border-radius: 10px; font-weight: 600; transition: transform .2s; &:hover { transform: translateY(-2px); } }
+.btn { display: flex; align-items: center; justify-content: center; background: $lilac; box-shadow: $shadow; border-radius: 10px; font-weight: 600; }
+.btn, .form__btn { transition: background-color .2s, transform .2s; }
+.btn:hover, .form .form__btn:hover, .banner .btn:hover { background: #efe7fb; }

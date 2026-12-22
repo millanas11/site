@@ -9,7 +9,7 @@ h2 { font-size: 36px; text-align: center; }
 }
 .base { height: 450px; background: $sand;
   h2 { position: absolute; left: 82px; top: 60px; width: 947px; }
-  &__list { position: absolute; left: 82px; top: 137px; display: flex; gap: 118px;
+  &__list { position: absolute; left: 82px; top: 134px; display: flex; gap: 118px;
     li { position: relative; width: 237px; height: 254px; border: 1px solid $text2; border-radius: 14px; background: rgba($cream,.85); box-shadow: inset 0 4px 4px rgba(0,0,0,.25); }
     li:nth-child(2) { box-shadow: inset 0 -4px 4px rgba(0,0,0,.25), $shadow; }
     img { position: absolute; left: 58px; top: 38px; width: 120px; height: 127px; }
@@ -19,7 +19,6 @@ h2 { font-size: 36px; text-align: center; }
 .hits { height: 520px; background: #efe7de;
   h2 { position: absolute; top: 45px; left: 29px; width: 100%; }
   .slider { position: absolute; left: -3px; top: 111px; width: 1094px; overflow: visible; }
-  .swiper-wrapper { display: flex; }
 }
 .card { position: relative; width: 240px; height: 300px; border-radius: 13px; background: $sand; filter: drop-shadow($shadow); color: #6e4d40; font-size: 15px; transition: transform .2s;
   &:hover { transform: translateY(-10px); }
@@ -29,10 +28,9 @@ h2 { font-size: 36px; text-align: center; }
   button { position: absolute; left: 68px; top: 249px; width: 100px; height: 30px; border-radius: 9px; background: $brown; color: $cream; font-weight: 600; }
 }
 @media (min-width: 1200px) {
-  .hits .swiper-slide:nth-child(1) { width: 240px; margin-right: 48px; }
-  .hits .swiper-slide:nth-child(2) { width: 240px; margin-right: 40px; }
-  .hits .swiper-slide:nth-child(3) { width: 240px; margin-right: 46px; }
-  .hits .swiper-slide:nth-child(4) { width: 240px; margin-top: -10px; }
+  .hits .slider { overflow: hidden; width: 1106px; margin: -14px 0 0 -6px; padding: 14px 6px 16px; }
+  .hits .swiper-slide:nth-child(2) .card { left: 3px; }
+  .hits .swiper-slide:nth-child(4) { margin-top: -10px; }
 }
 @include tablet {
   .intro { height: auto; padding: 10px 0;
@@ -46,6 +44,6 @@ h2 { font-size: 36px; text-align: center; }
     &__list { flex-flow: row wrap; justify-content: center; gap: 10px; margin-top: 30px; } }
   .hits { height: auto; padding: 10px 0 20px;
     h2, .slider { position: static; width: auto; }
-    .slider { position: relative; overflow: hidden; margin-top: 10px; } }
+    .slider { position: relative; inset: auto; overflow: hidden; margin-top: 10px; } }
   .card { background: #d2b99d; margin-block: 10px; }
 }

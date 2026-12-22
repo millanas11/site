@@ -1,5 +1,4 @@
 @use 'base' as *;
-// Макеты 440px: 36:662, 36:259, 36:437, 36:302
 @include phone {
   .footer { height: 200px; padding: 19px 0 18px;
     .container { height: 163px; justify-content: center; gap: 10px; padding: 0; }
@@ -7,6 +6,9 @@
     .logo { flex: none; }
     .social { position: relative; display: block; width: 192px; height: 46px;
       a { position: absolute; top: 6px; left: 0; } .social__twitter { left: 70px; } .social__telegram { left: 146px; top: 0; } } }
+
+  .intro__text { gap: 10px; }
+  .intro .btn { align-self: flex-start; height: 35px; margin: 2px 0; }
 
   .banner--about { height: 400px; min-height: 0; padding: 0;
     &::before { opacity: .85; background-size: 136.47% 100%; background-position: 100% 0; }
@@ -46,7 +48,7 @@
     .field { position: absolute; left: 11.4%; width: 73.8%; }
     input { width: 100%; }
     .form__btn { position: absolute; left: 16.7%; top: 411px; width: 66.6%; height: 26px; }
-    output { position: absolute; bottom: -30px; } }
+    }
   .earn { min-height: 705px; padding: 20px 0; display: flex; align-items: center;
     .container { height: auto; gap: 10px; padding: 0 10px; }
     h2 { max-width: 353px; text-align: left; font-size: clamp(32px, 9vw, 40px); line-height: 44px; }
@@ -58,19 +60,8 @@
     li { width: 100%; max-width: 320px; &:first-child { max-width: 420px; }
       h3 { margin-top: 15px; font-size: 17px; } &:first-child h3 { margin-top: 20px; } } }
 }
-// сброс десктопных координат в адаптиве
-@include tablet {
-  .hits .slider { inset: auto; }
-  .banner .box, .form { left: auto; }
-  .form { top: auto; }
-}
 
-/* hover по макету */
-.btn:hover, .form .form__btn:hover, .banner .btn:hover { background: #efe7fb !important; transform: none !important; }
-.header .nav a { color: #000 !important; text-decoration: none !important; transition: color .2s; }
-.header .nav a:hover { color: #88685b !important; }
-
-/* цвета при наведении по макету */
+/* цвета карточек при наведении по макету */
 .card {
   transition: transform 0.2s, background-color 0.2s;
 }
@@ -100,15 +91,4 @@
 .fresh:hover button {
   background: #f1f1f1;
   color: #8f8781;
-}
-
-/* сдвиг карточек при переключении точек на десктопе */
-@media (min-width: 1200px) {
-  .slider .swiper-wrapper {
-    transition: transform 0.6s ease;
-  }
-  /* скрываем карточки за краями ряда, тени и подъём при наведении остаются */
-  .slider {
-    clip-path: inset(-30px -8px);
-  }
 }
